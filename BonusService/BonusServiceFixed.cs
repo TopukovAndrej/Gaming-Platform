@@ -36,8 +36,8 @@ public class BonusServiceFixed
     // #14
     public async Task<List<BonusFixed>> GetActiveBonuses(string playerId, CancellationToken ct = default)
     {
-        // #2, #14
-        var response = await _httpClient.GetAsync(_bonusApiUrl + "/api/bonuses/active/" + playerId, ct);
+        // #2, #14, #12
+        using var response = await _httpClient.GetAsync(_bonusApiUrl + "/api/bonuses/active/" + playerId, ct);
 
         // #15
         string responseContent = await response.Content.ReadAsStringAsync();
