@@ -33,20 +33,22 @@ public class BonusServiceFixed
         _bonusApiUrl = bonusApiUrl;
     }
 
-    public async Task<List<Bonus>> GetActiveBonuses(string playerId)
+    // #14
+    public async Task<List<BonusFixed>> GetActiveBonuses(string playerId, CancellationToken ct = default)
     {
-        // #2
-        var response = await _httpClient.GetAsync(_bonusApiUrl + "/api/bonuses/active/" + playerId);
+        // #2, #14
+        var response = await _httpClient.GetAsync(_bonusApiUrl + "/api/bonuses/active/" + playerId, ct);
+
+        // #15
+        string responseContent = await response.Content.ReadAsStringAsync();
 
         if (!response.IsSuccessStatusCode)
         {
             // #3
-            throw new Exception("Request failed: " + await response.Content.ReadAsStringAsync());
+            throw new Exception("Request failed: " + responseContent);
         }
 
-        var json = await response.Content.ReadAsStringAsync();
-
-        var bonuses = JsonSerializer.Deserialize<List<Bonus>>(json);
+        var bonuses = JsonSerializer.Deserialize<List<BonusFixed>>(responseContent);
 
         return bonuses;
     }
