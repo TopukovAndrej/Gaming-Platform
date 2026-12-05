@@ -1,8 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Net.Http;
+﻿using System.Net;
 using System.Text.Json;
-using System.Threading.Tasks;
 
 /// <summary>
 /// Renamed to BonusFixed to avoid naming collisions
@@ -14,6 +11,18 @@ public class BonusFixed
     public decimal Amount { get; set; }
 
     public bool IsActive { get; set; }
+}
+
+public class BonusException : Exception
+{
+    public HttpStatusCode StatusCode { get; init; }
+
+    public BonusException() { }
+
+    public BonusException(HttpStatusCode statusCode, string message, Exception? innerException = null) : base(message, innerException)
+    {
+        StatusCode = statusCode;
+    }
 }
 
 /// <summary>
@@ -40,12 +49,12 @@ public class BonusServiceFixed
         using var response = await _httpClient.GetAsync(_bonusApiUrl + "/api/bonuses/active/" + playerId, ct);
 
         // #15
-        string responseContent = await response.Content.ReadAsStringAsync();
+        string responseContent = await response.Content.ReadAsStringAsync(ct);
 
         if (!response.IsSuccessStatusCode)
         {
-            // #3
-            throw new Exception("Request failed: " + responseContent);
+            // #3, #4
+            throw new BonusException(response.StatusCode, "Failed to retrieve active bonus data");
         }
 
         var bonuses = JsonSerializer.Deserialize<List<BonusFixed>>(responseContent);
