@@ -7,8 +7,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Contracts\Common\" />
     <Folder Include="Contracts\DTOs\" />
+    <Folder Include="Contracts\Requests\" />
   </ItemGroup>
 
 </Project>
