@@ -17,6 +17,8 @@
 
         public Guid PlayerId { get; private set; }
 
+        public decimal SignedAmount => Type == TransactionType.Credit ? Amount : -Amount;
+
         private Transaction(Guid id, TransactionType type, decimal amount, string? reference, DateTime timestamp, Guid playerId)
         {
             Id = id;

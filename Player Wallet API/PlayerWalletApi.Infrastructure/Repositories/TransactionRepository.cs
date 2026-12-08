@@ -18,13 +18,16 @@
 
         public void Add(Transaction transaction)
         {
-            if (!_transactions.TryGetValue(transaction.PlayerId, out List<Transaction> playerTransactions))
+            lock (_lock)
             {
-                _transactions[transaction.PlayerId] = [transaction];
-            }
-            else
-            {
-                playerTransactions.Add(transaction);
+                if (!_transactions.TryGetValue(transaction.PlayerId, out List<Transaction> playerTransactions))
+                {
+                    _transactions[transaction.PlayerId] = [transaction];
+                }
+                else
+                {
+                    playerTransactions.Add(transaction);
+                }
             }
         }
 
@@ -48,14 +51,7 @@
 
                 foreach (var transaction in playerTransactions)
                 {
-                    if (transaction.Type == TransactionType.Debit)
-                    {
-                        balance -= transaction.Amount;
-                    }
-                    else
-                    {
-                        balance += transaction.Amount;
-                    }
+                    balance += transaction.SignedAmount;
                 }
 
                 return Result<decimal>.Success(balance);
