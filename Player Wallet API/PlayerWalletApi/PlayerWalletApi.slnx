@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="../PlayerWalletApi.Application/PlayerWalletApi.Application.csproj" Id="87db99c9-f258-44ef-8998-4707c7f416dd" />
+  <Project Path="../PlayerWalletApi.Contracts/PlayerWalletApi.Contracts.csproj" Id="0a853d3b-092a-4b4b-9b55-5e34df901a2e" />
   <Project Path="../PlayerWalletApi.Domain/PlayerWalletApi.Domain.csproj" Id="71457f58-176a-49f7-b02f-7135c61e561a" />
   <Project Path="../PlayerWalletApi.Infrastructure/PlayerWalletApi.Infrastructure.csproj" Id="dcc056b6-e28a-480a-ab51-6eb7a93a598e" />
   <Project Path="PlayerWalletApi.csproj" />

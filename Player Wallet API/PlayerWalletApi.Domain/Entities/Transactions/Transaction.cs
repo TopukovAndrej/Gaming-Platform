@@ -1,7 +1,7 @@
 ﻿namespace PlayerWalletApi.Domain.Entities.Transactions
 {
     using PlayerWalletApi.Contracts.Common;
-    using PlayerWalletApi.Domain.Entities.Transaction;
+    using PlayerWalletApi.Domain.Entities.Transactions;
 
     public class Transaction
     {

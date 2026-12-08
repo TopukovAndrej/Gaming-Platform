@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\PlayerWalletApi.Application\PlayerWalletApi.Application.csproj" />
+    <ProjectReference Include="..\PlayerWalletApi.Domain\PlayerWalletApi.Domain.csproj" />
   </ItemGroup>
 
 </Project>

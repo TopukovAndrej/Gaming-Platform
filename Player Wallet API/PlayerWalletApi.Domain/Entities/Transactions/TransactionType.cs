@@ -1,4 +1,4 @@
-﻿namespace PlayerWalletApi.Domain.Entities.Transaction
+﻿namespace PlayerWalletApi.Domain.Entities.Transactions
 {
     public enum TransactionType
     {
