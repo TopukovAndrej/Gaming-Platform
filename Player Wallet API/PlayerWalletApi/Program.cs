@@ -1,6 +1,9 @@
-
 namespace PlayerWalletApi
 {
+    using PlayerWalletApi.Application.Interfaces;
+    using PlayerWalletApi.Application.Services;
+    using PlayerWalletApi.Infrastructure.Repositories;
+
     public class Program
     {
         public static void Main(string[] args)
@@ -12,6 +15,10 @@ namespace PlayerWalletApi
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
+
+            // Register dependencies
+            builder.Services.AddSingleton<ITransactionRepository, TransactionRepository>();
+            builder.Services.AddSingleton<IWalletService, WalletService>();
 
             var app = builder.Build();
 

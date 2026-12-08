@@ -8,7 +8,7 @@
     using PlayerWalletApi.Contracts.Responses;
     using PlayerWalletApi.Domain.Entities.Transactions;
 
-    public class WalletService
+    public class WalletService : IWalletService
     {
         private readonly ITransactionRepository _transactionRepository;
         private readonly Lock _lock = new();
@@ -49,9 +49,16 @@
             }
         }
 
-        public Result<decimal> GetCurrentBalance(Guid playerId)
+        public Result<CurrentBalanceDto> GetCurrentBalance(Guid playerId)
         {
-            return _transactionRepository.GetPlayerBalance(playerId);
+            Result<decimal> playerBalanceResult = _transactionRepository.GetPlayerBalance(playerId);
+
+            if (playerBalanceResult.IsFailure)
+            {
+                return Result<CurrentBalanceDto>.Failed(playerBalanceResult.Error, playerBalanceResult.Type);
+            }
+
+            return Result<CurrentBalanceDto>.Success(new CurrentBalanceDto(playerId, playerBalanceResult.Value));
         }
 
         public Result<IReadOnlyList<TransactionDto>> GetTransactionHistory(Guid playerId)
