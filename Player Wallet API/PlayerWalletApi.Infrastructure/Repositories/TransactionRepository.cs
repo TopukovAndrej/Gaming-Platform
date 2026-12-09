@@ -49,6 +49,8 @@
 
                 IReadOnlyList<Transaction> playerTransactions = _transactions.GetValueOrDefault(key: playerId)?.ToList() ?? [];
 
+                // Balance calculation logic is moved in the repo on purpose, mimicking a SQL query that calculates it from the database
+                // SignedAmount is defined and set by Domain, repo just aggregates data
                 foreach (var transaction in playerTransactions)
                 {
                     balance += transaction.SignedAmount;
