@@ -26,7 +26,7 @@ How to run:
 
 The server listens on `localhost:7288`. Afterwards, open the following link in a web browser: `https://localhost:7288/swagger`
 
-The Swagger UI will be open which shows all endpoints the API supports. Currently, there is no authentication added, so the endpoints can be freely tested.
+The Swagger UI, which shows all endpoints the API supports, will open. Currently, there is no authentication added, so the endpoints can be freely tested.
 
 How to run the tests:
 After cloning the repository, in the `PlayerWalletApi` folder simply run `dotnet test`
