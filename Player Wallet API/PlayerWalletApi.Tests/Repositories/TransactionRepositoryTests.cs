@@ -26,7 +26,7 @@
             // Assert
             Result<IReadOnlyList<Transaction>> transactionsResult = repository.GetByPlayerId(playerId);
 
-            Assert.NotNull(transactionsResult);
+            Assert.True(transactionsResult.IsSuccess);
             Assert.Single(transactionsResult.Value!);
 
             Assert.Equal(amount, transactionsResult.Value![0].Amount);
@@ -60,7 +60,7 @@
             Result<IReadOnlyList<Transaction>> transactionsResult = repository.GetByPlayerId(playerId);
 
             // Assert
-            Assert.NotNull(transactionsResult);
+            Assert.True(transactionsResult.IsSuccess);
             Assert.Equal(2, transactionsResult.Value!.Count);
 
             Assert.Equal(firstAmount, transactionsResult.Value[0].Amount);
@@ -101,12 +101,45 @@
             Result<IReadOnlyList<Transaction>> transactionsResult = repository.GetByPlayerId(firstPlayerId);
 
             // Assert
-            Assert.NotNull(transactionsResult);
+            Assert.True(transactionsResult.IsSuccess);
             Assert.Single(transactionsResult.Value!);
 
             Assert.Equal(firstAmount, transactionsResult.Value![0].Amount);
             Assert.Equal(firstType, transactionsResult.Value[0].Type);
             Assert.Equal(firstReference, transactionsResult.Value[0].Reference);
+        }
+
+        [Fact]
+        public void GetByPlayerId_ReturnsEmptyListForUnknownPlayer_ReturnsSuccessResult()
+        {
+            // Arrange 
+            var repository = new TransactionRepository();
+
+            // Act
+            Result<IReadOnlyList<Transaction>> transactionsResult = repository.GetByPlayerId(Guid.NewGuid());
+
+            Assert.True(transactionsResult.IsSuccess);
+            Assert.Empty(transactionsResult.Value!);
+        }
+
+        [Fact]
+        public void GetByPlayerId_ReturnsSnapshotOfPlayerTransactions_LaterAddsDoNotAffectEarlierResult_ReturnsSuccessResult()
+        {
+            // Arrange
+            var playerId = Guid.NewGuid();
+
+            var repository = new TransactionRepository();
+
+            repository.Add(Transaction.Create("credit", 100m, null, playerId).Value!);
+
+            // Act
+            var snapshot = repository.GetByPlayerId(playerId).Value!;
+
+            // Assert
+            repository.Add(Transaction.Create("credit", 50m, null, playerId).Value!);
+
+            Assert.Single(snapshot);
+            Assert.Equal(2, repository.GetByPlayerId(playerId).Value!.Count);
         }
 
         [Fact]
