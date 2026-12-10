@@ -18,6 +18,7 @@
   <ItemGroup>
     <ProjectReference Include="..\PlayerWalletApi.Application\PlayerWalletApi.Application.csproj" />
     <ProjectReference Include="..\PlayerWalletApi.Domain\PlayerWalletApi.Domain.csproj" />
+    <ProjectReference Include="..\PlayerWalletApi.Infrastructure\PlayerWalletApi.Infrastructure.csproj" />
   </ItemGroup>
 
   <ItemGroup>
