@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.Logging;
+using System;
 using System.Net;
 using System.Text.Json;
 
@@ -64,10 +65,10 @@ public class BonusServiceFixed
         {
             _logger.LogError("Player ID: {ID} is invalid.", playerId);
 
-            throw new ArgumentException("Invalid player ID"); ;
+            throw new ArgumentException("Invalid player ID");
         }
 
-        string uri = _bonusApiUrl + "/api/bonuses/active/" + Uri.EscapeDataString(playerId);
+        string uri = $"{_bonusApiUrl}/api/bonuses/active/{Uri.EscapeDataString(playerId)}";
 
         // #2, #14, #12
         using var response = await _httpClient.GetAsync(uri, ct);
@@ -77,7 +78,7 @@ public class BonusServiceFixed
             // #3, #4
             _logger.LogError("Failed to get active bonus data for player ID: {ID}.", playerId);
 
-            throw new BonusException(response.StatusCode, "Failed to retrieve active bonus data"); ;
+            throw new BonusException(response.StatusCode, "Failed to retrieve active bonus data");
         }
 
         // #15
@@ -93,7 +94,7 @@ public class BonusServiceFixed
         }
         catch (JsonException ex)
         {
-            _logger.LogError("Active bonus response contains invalid payload for player ID: {ID}.", playerId);
+            _logger.LogError(ex, "Active bonus response contains invalid payload for player ID: {ID}.", playerId);
 
             throw new BonusException(HttpStatusCode.BadGateway, "JSON body contains invalid or incomplete data.", ex);
         }
