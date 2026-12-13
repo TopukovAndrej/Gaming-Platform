@@ -21,7 +21,7 @@ How to run:
 3. Open the solution in Visual Studio or any .NET IDE and start the solution from there
 - Alternatively, use the following command:
 
-```dotnet run --launch-profile https --project PlayerWalletApi```
+```dotnet run --launch-profile https```
 
 
 The server listens on `localhost:7288`. Afterwards, open the following link in a web browser: `https://localhost:7288/swagger`
