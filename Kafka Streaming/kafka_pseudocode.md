@@ -68,7 +68,7 @@ public class BackgroundWorker
   {
     while (!ct.IsCancellationRequested && timer.ShouldQueryOutboxTable)
     {
-      IReadOnlyList<PaymentCompleted> events = awat _outboxRepository.ReadEvents();
+      IReadOnlyList<PaymentCompleted> events = await _outboxRepository.ReadEvents();
 
       var eventMessages = events.Select(x => new EventMessage(Key: x.PlayerId, Value: Serialize(x), Headers: { event-type: "payment-completed", ... })).ToList();
 
@@ -113,6 +113,8 @@ public class EventConsumer
           {
             _consumer.Commit(message); // Discard if duplicate
 
+            _logger.LogWarning("Duplicate message received");
+
             break; // exit the for, go for another message, this one is a duplicate
           }
         
@@ -120,17 +122,23 @@ public class EventConsumer
 
           _consumer.Commit(message);
 
+          _logger.LogInformation("Message successfully processed for event ID: {EventId}, payment ID: {PaymentId} and player ID: {playerId}", deserializedMessage.EventId, deserializedMessage.PaymentId, deserializedMessage.PlayerId);
+
           break;
         }
-        catch (TransientException) when (attempt < MaxAttempts) // API crash, database crash, ... - usually consumer related failures; retry if more attempts allowed
+        catch (TransientException ex) when (attempt < MaxAttempts) // API crash, database crash, ... - usually consumer related failures; retry if more attempts allowed
         {
           await Task.Delay(backoff); // Retry processing the message again later
+
+          _logger.LogError(ex, "Failed to process message for event ID: ...", [params]);
         }
-        catch (PermanentException | TransientException) // permanent exceptions: malformed message JSON, invalid partition key, invalid metadata, ... - usually message related failure or last attempt with a TransientException
+        catch (PermanentException | TransientException ex) // permanent exceptions: malformed message JSON, invalid partition key, invalid metadata, ... - usually message related failure or last attempt with a TransientException
         {
           await SendToDlq(message); // DLQ immediately
 
           _consumer.Commit(message);
+
+          _logger.LogError(ex, "Failed to process message. Message is relayed to the DLQ. ...", [params]);
 
           break;
         }
