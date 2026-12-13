@@ -17,7 +17,7 @@ Requirements:
 
 How to run:
 1. Clone the repo to the local disk
-2. Go to the `PlayerWalletApi` in the `Player Wallet API` folder
+2. Go to the `PlayerWalletApi` folder
 3. Open the solution in Visual Studio or any .NET IDE and start the solution from there
 - Alternatively, use the following command:
 
